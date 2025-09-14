@@ -14,7 +14,18 @@ class PostController extends Controller
     {
         return view('index');
     }
-    
+    public function admission()
+    {
+        return view('admission');
+    }
+    public function system()
+    {
+        return view('system');
+    }
+    public function forgot()
+    {
+        return view('forgot');
+    }
 
     /**
      * Show the form for creating a new resource.

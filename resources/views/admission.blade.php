@@ -36,12 +36,23 @@
             <div class="p-4">
                 <h2 class="text-white font-bold mb-4">เมนูหลัก</h2>
                 <nav class="space-y-2">
-                    <a href="{{ url('/system') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ลงทะเบียนการไว้ระบบ</a>
-                    <a href="{{ url('/login')}}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">เข้าสู่ระบบ</a>
-                    <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">สาขาและจำนวนที่รับสมัคร</a>
-                    <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ตอบคำถาม</a>
-                    <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">รายงานการสมัคร</a>
-                    <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ขั้นตอนการสมัคร</a>
+                    <a href="{{ url('/') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">กลับหน้าหลัก</a>
+                    @guest
+                        <a href="{{ route('register') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ลงทะเบียนการเข้าสู่ระบบ</a>
+                        <a href="{{ route('login') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">เข้าสู่ระบบ</a>
+                    @endguest
+                        <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">สาขาและจำนวนที่รับสมัคร</a>
+                        <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ตอบคำถาม</a>
+                        <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">รายงานการสมัคร</a>
+                        <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ขั้นตอนการสมัคร</a>
+                    @auth
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="w-full text-left text-white hover:bg-gray-600 px-3 py-2 rounded">
+                                ออกจากระบบ
+                            </button>
+                        </form>
+                    @endauth
                 </nav>
             </div>
         </aside>

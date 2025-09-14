@@ -115,7 +115,7 @@
 
         .banner {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1350px;
             margin: 0 auto;
             display: block;
             border-radius: 15px;

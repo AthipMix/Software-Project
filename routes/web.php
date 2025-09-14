@@ -1,27 +1,35 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 
-Route::get('/', function () {
-    return view('index');   // หน้าแรก
+// --------------------
+// หน้าแรก (Public)
+// --------------------
+Route::get('/', [PostController::class, 'index'])->name('index');
+Route::get('/forgot', [PostController::class, 'forgot'])->name('forgot');
+
+// --------------------
+// หน้า auth required
+// --------------------
+Route::middleware('auth')->group(function () {
+    Route::get('/admission', [PostController::class, 'admission'])->name('admission');
+    Route::get('/system', [PostController::class, 'system'])->name('system');
+
+    // Logout
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });
 
-Route::get('/admission', function () {
-    return view('admission');   // หน้าสมัครเรียน
-});
+// --------------------
+// Register
+// --------------------
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisterController::class, 'show'])->name('register');
+    Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
 
-Route::get('/system', function () {
-    return view('system');   // กรองข้อมูลลงทะเบียน
-});
-
-Route::get('/login', function () {
-    return view('login');   // เข้าสู่ระบบ
-});
-
-Route::get('/forgot', function () {
-    return view('forgot');   // ลืมรหัสผ่าน
-});
-
-Route::get('/web', function () {
-    return view('web');   // ลืมรหัสผ่าน
+    // Login
+    Route::get('/login', [LoginController::class, 'show'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 });

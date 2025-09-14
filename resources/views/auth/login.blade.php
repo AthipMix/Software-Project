@@ -43,7 +43,7 @@
             <div class="p-4">
                 <h2 class="text-white font-bold mb-4">เมนูหลัก</h2>
                 <nav class="space-y-2">
-                    <a href="{{ url('/admission') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">หน้าเริ่มต้น</a>
+                    <a href="{{ url('/') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">หน้าเริ่มต้น</a>
                 </nav>
             </div>
         </aside>
@@ -63,27 +63,32 @@
                         </svg>
                     </div>
 
-                    <div class="w-full">
-                        <form class="space-y-4">
-                            <div>
-                                <label for="username" class="block text-sm font-medium text-gray-700">เลขบัตรประชาชน</label>
-                                <input type="text" id="username" name="username" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            </div>
-                            <div>
-                                <label for="password" class="block text-sm font-medium text-gray-700">รหัสผ่าน</label>
-                                <input type="password" id="password" name="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                            </div>
-                            <div class="pt-4">
-                                 <a href="{{ url('/web') }}" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                                    เข้าระบบ
-                                </a>
-                            </div>
-                        </form>
+                <div class="w-full">
+                    <form method="POST" action="{{ route('login.post') }}" class="space-y-4">
+                        @csrf
+                    <div>
+                        <label for="idnumber" class="block text-sm font-medium text-gray-700">เลขบัตรประชาชน</label>
+                        <input type="text" id="idnumber" name="idnumber" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required>
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">รหัสผ่าน</label>
+                        <input type="password" id="password" name="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" required>
+                    </div>
+        <div class="pt-4">
+            <button type="submit" class="w-full py-2 px-4 bg-blue-600 text-white rounded hover:bg-blue-700">
+                เข้าระบบ
+            </button>
+        </div>
+    </form>
 
-                        <div class="mt-4 text-center text-sm space-y-2">
-                            <a href="{{ url('/system') }}" class="text-blue-600 hover:text-blue-500 block">ลงทะเบียน/สมัคร</a>
-                            <a href="{{ url('/forgot')}}" class="text-blue-600 hover:text-blue-500 block">ลืมรหัสผ่าน/ขอรหัสผ่านใหม่</a>
-                        </div>
+    <div class="mt-4 text-center text-sm space-y-2">
+        @guest
+            <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-500 block">ลงทะเบียน/สมัคร</a>
+        @endguest
+        <a href="{{ route('forgot')}}" class="text-blue-600 hover:text-blue-500 block">ลืมรหัสผ่าน/ขอรหัสผ่านใหม่</a>
+    </div>
+</div>
+
                     </div>
                 </div>
             </div>

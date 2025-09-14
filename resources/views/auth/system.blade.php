@@ -35,7 +35,7 @@
             <div class="p-4">
                 <h2 class="text-white font-bold mb-4">เมนูหลัก</h2>
                 <nav class="space-y-2">
-                    <a href="{{ url('/admission') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ถอยกลับ</a>
+                    <a href="{{ route('admission') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ถอยกลับ</a>
                 </nav>
             </div>
         </aside>
@@ -44,71 +44,107 @@
                 <h2 class="text-orange-600 font-bold text-xl mb-4">ลงทะเบียนผู้สมัคร</h2>
                 <p class="mb-4 text-gray-700">กรุณากรอกข้อมูลที่มีเครื่องหมาย <span class="text-red-600">*</span> ให้ครบถ้วนแล้วกดปุ่มลงทะเบียน</p>
                 
-                <form class="space-y-4">
+                <!-- ฟอร์ม register -->
+                <form class="space-y-4" action="{{ route('register.store') }}" method="POST">
+                    @csrf
                     <div class="flex flex-col md:flex-row md:items-center">
                         <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="nationality">สัญชาติ <span class="text-red-600">*</span></label>
-                        <select id="nationality" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
-                            <option>ไทย</option>
-                            <option>อื่น ๆ</option>
+                        <select id="nationality" name="nationality" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1" required>
+                            <option value="">-- เลือกสัญชาติ --</option>
+                            <option value="ไทย">ไทย</option>
+                            <option value="อื่นๆ">อื่น ๆ</option>
                         </select>
                     </div>
 
                     <div class="flex flex-col md:flex-row md:items-center">
                         <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="idnumber">เลขประจำตัวประชาชน/หนังสือเดินทาง <span class="text-red-600">*</span></label>
-                        <input type="text" id="idnumber" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
+                        <input type="text" id="idnumber" name="idnumber" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1" required>
                     </div>
 
                     <div class="flex flex-col md:flex-row md:items-center">
                         <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="title">คำนำหน้า <span class="text-red-600">*</span></label>
-                        <select id="title" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
-                            <option>-</option>
-                            <option>นาย</option>
-                            <option>นาง</option>
-                            <option>นางสาว</option>
+                        <select id="title" name="title" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1" required>
+                            <option value="">-</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นาง">นาง</option>
+                            <option value="นางสาว">นางสาว</option>
                         </select>
                     </div>
 
                     <div class="flex flex-col md:flex-row md:items-center md:space-x-4 space-y-4 md:space-y-0">
                         <div class="flex flex-col md:flex-row md:items-center flex-1">
                             <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="firstname">ชื่อ <span class="text-red-600">*</span></label>
-                            <input type="text" id="firstname" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
+                            <input type="text" id="firstname" name="firstname" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1" required>
                         </div>
                         <div class="flex flex-col md:flex-row md:items-center flex-1">
                             <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="lastname">นามสกุล <span class="text-red-600">*</span></label>
-                            <input type="text" id="lastname" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
+                            <input type="text" id="lastname" name="lastname" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1" required>
                         </div>
                     </div>
                     
                     <div class="flex flex-col md:flex-row md:items-center md:space-x-4 space-y-4 md:space-y-0">
                         <div class="flex flex-col md:flex-row md:items-center flex-1">
                             <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="firstname_en">ชื่อภาษาอังกฤษ ตัวพิมพ์ใหญ่</label>
-                            <input type="text" id="firstname_en" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
+                            <input type="text" id="firstname_en" name="firstname_en" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
                         </div>
                         <div class="flex flex-col md:flex-row md:items-center flex-1">
                             <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="lastname_en">นามสกุลภาษาอังกฤษ</label>
-                            <input type="text" id="lastname_en" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
+                            <input type="text" id="lastname_en" name="lastname_en" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
                         </div>
                     </div>
 
                     <div class="flex flex-col md:flex-row md:items-center">
                         <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="birthdate">วันเดือนปีเกิด <span class="text-red-600">*</span></label>
                         <div class="flex space-x-2 w-full md:w-2/3">
-                            <select class="flex-1 border border-gray-300 rounded px-2 py-1">
-                                <option>วัน</option>
+                            <select id="day" name="day" class="flex-1 border border-gray-300 rounded px-2 py-1" required>
+                                <option value="">วัน</option>
                             </select>
-                            <select class="flex-1 border border-gray-300 rounded px-2 py-1">
-                                <option>เดือน</option>
+                            <select id="month" name="month" class="flex-1 border border-gray-300 rounded px-2 py-1" required>
+                                <option value="">เดือน</option>
                             </select>
-                            <select class="flex-1 border border-gray-300 rounded px-2 py-1">
-                                <option>ปี</option>
+                            <select id="year" name="year" class="flex-1 border border-gray-300 rounded px-2 py-1" required>
+                                <option value="">ปี</option>
                             </select>
                         </div>
                     </div>
 
+                    <!-- สคริปต์เติม วัน เดือน ปี -->
+                    <script>
+                        const daySelect = document.getElementById("day");
+                        const monthSelect = document.getElementById("month");
+                        const yearSelect = document.getElementById("year");
+
+                        for (let d = 1; d <= 31; d++) {
+                            let option = document.createElement("option");
+                            option.value = d;
+                            option.textContent = d;
+                            daySelect.appendChild(option);
+                        }
+
+                        const months = [
+                            "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+                            "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+                        ];
+                        months.forEach((m, i) => {
+                            let option = document.createElement("option");
+                            option.value = i + 1;
+                            option.textContent = m;
+                            monthSelect.appendChild(option);
+                        });
+
+                        const currentYear = new Date().getFullYear();
+                        for (let y = currentYear; y >= 1900; y--) {
+                            let option = document.createElement("option");
+                            option.value = y;
+                            option.textContent = y;
+                            yearSelect.appendChild(option);
+                        }
+                    </script>
+
                     <div class="text-center pt-4">
-                        <a href="{{ url('/login') }}" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded">
+                        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded">
                             ลงทะเบียน
-                        </a>
+                        </button>
                     </div>
                 </form>
             </div>
